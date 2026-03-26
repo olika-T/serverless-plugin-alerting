@@ -1,0 +1,61 @@
+[
+    {
+        "notificationTopicStageMapping": {
+            "development": "your-dev-sns-topic",
+            "testing": "your-testing-sns-topic",
+            "staging": "your-staging-sns-topic",
+            "live": "arn:aws:sns:eu-west-1:123456789012:another-accounts-live-sns-topic"
+        },
+        "metricFilters": {
+            "usedMemory": {
+                "filterPattern": "[line_type=\"REPORT\",request_id_label,request_id,duration_label,duration,duration_ms,billed_duration_label1,billed_duration_label2,billed_duration,billed_duration_ms,allocated_memory_label1,allocated_memory_label2,allocated_memory,allocated_memory_mb,used_memory_label1,used_memory_label2,used_memory_label3,used_memory,used_memory_mb]",
+                "metricTransformations": [
+                    {
+                        "metricName": "usedMemory",
+                        "metricValue": "$used_memory"
+                    }
+                ]
+            }
+        },
+        "subscriptionFilters": {
+            "example": {
+                "filterName": "myexamplefilter",
+                "filterPattern": "",
+                "destinationArn": "arn:aws:logs:us-east-1:01234567890:destination:foo",
+                "roleArn": null
+            }
+        },
+        "alerts": {
+            "Duration": {
+                "enabled": true,
+                "alarmNamespace": "AWS/Lambda",
+                "description": "Alarm if duration of the function is above 500ms",
+                "alarmStatisticType": "Maximum",
+                "alarmPeriod": "60",
+                "alarmThreshold": "500",
+                "comparisonOperator": "GreaterThanOrEqualToThreshold",
+                "evaluationPeriod": "1"
+            },
+            "Errors": {
+                "enabled": true,
+                "alarmNamespace": "AWS/Lambda",
+                "description": "Alarm if function returns an error",
+                "alarmStatisticType": "Sum",
+                "alarmPeriod": "60",
+                "alarmThreshold": "1",
+                "comparisonOperator": "GreaterThanOrEqualToThreshold",
+                "evaluationPeriod": "1"
+            },
+            "Throttles": {
+                "enabled": true,
+                "alarmNamespace": "AWS/Lambda",
+                "description": "Alarm if function has more than 5 throttled requests",
+                "alarmStatisticType": "Sum",
+                "alarmPeriod": "60",
+                "alarmThreshold": "5",
+                "comparisonOperator": "GreaterThanOrEqualToThreshold",
+                "evaluationPeriod": "1"
+            }
+        }
+    }
+]
